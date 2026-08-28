@@ -1,0 +1,49 @@
+# Local secrets and env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+secrets/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / tooling
+node_modules/
+dist/
+*.log
+
+# Model weights (download at runtime)
+models/**/*.gguf
+models/**/*.hef
+models/**/*.bin
+models/**/*.safetensors
+!models/RECOMMENDED.md
+
+# RAG corpora and vector stores
+rag/data/
+rag/chroma/
+rag/uploads/
+*.sqlite3
+
+# Backups
+backups/
+*.tar.gz
+!docs/**
+
+# Docker volume dumps
+docker/data/

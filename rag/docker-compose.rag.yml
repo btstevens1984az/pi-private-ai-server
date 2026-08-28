@@ -1,0 +1,17 @@
+# Optional Chroma vector DB for experiments
+# docker compose -f docker-compose.rag.yml up -d
+
+services:
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: pi-ai-chroma
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      - ANONYMIZED_TELEMETRY=FALSE
+
+volumes:
+  chroma_data:

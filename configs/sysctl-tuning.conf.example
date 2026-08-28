@@ -1,0 +1,8 @@
+# Optional sysctl tuning examples for a headless Pi AI server.
+# Review before applying: sudo cp configs/sysctl-tuning.conf.example /etc/sysctl.d/99-pi-ai.conf && sudo sysctl --system
+
+# Prefer keeping more file cache for model reads (tune carefully)
+# vm.swappiness = 10
+
+# Slightly more network backlog for many LAN clients (usually unnecessary)
+# net.core.somaxconn = 1024

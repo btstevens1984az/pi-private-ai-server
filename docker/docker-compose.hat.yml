@@ -1,0 +1,30 @@
+# Flagship path: Open WebUI → host hailo-ollama (AI HAT+ 2)
+# Prerequisites:
+#   - hailo-ollama running on the Pi host (default :8000)
+#   - Docker installed
+#
+# Usage:
+#   cp .env.example .env
+#   docker compose -f docker-compose.hat.yml up -d
+#
+# Alternative (simplest networking): run Open WebUI with --network=host
+# as documented in docs/04-ai-hat-plus-2-setup.md
+
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: unless-stopped
+    ports:
+      - "${WEBUI_PORT:-3000}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - open_webui_data:/app/backend/data
+    environment:
+      # hailo-ollama default port is 8000 on the host
+      - OLLAMA_BASE_URL=${HAILO_OLLAMA_URL:-http://host.docker.internal:8000}
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY:-change-me}
+
+volumes:
+  open_webui_data:

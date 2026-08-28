@@ -1,0 +1,45 @@
+# CPU path: Ollama + Open WebUI on Raspberry Pi 5
+# Usage:
+#   cp .env.example .env
+#   docker compose -f docker-compose.cpu.yml up -d
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+      - OLLAMA_MAX_LOADED_MODELS=1
+      - OLLAMA_NUM_PARALLEL=1
+    # Uncomment on Docker Compose v2 with swarm-style deploy support:
+    # deploy:
+    #   resources:
+    #     limits:
+    #       memory: 5G
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    ports:
+      - "${WEBUI_PORT:-3000}:8080"
+    volumes:
+      - open_webui_data:/app/backend/data
+    environment:
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://ollama:11434}
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY:-change-me}
+    # deploy:
+    #   resources:
+    #     limits:
+    #       memory: 1G
+
+volumes:
+  ollama_data:
+  open_webui_data:
